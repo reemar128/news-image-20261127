@@ -1,22 +1,10 @@
-#!/usr/bin/env python3
-"""Entry point: copy the built front page to the output directory.
+"""Entrypoint for the news-image-20261127 v2 entry.
 
-Reads entry.png from this program's own directory and writes it to
-$MAKEFUN_OUTPUT_DIR/entry.png (default /output/entry.png). Standard
-library only; deterministic; no network access.
+Friday 27 November 2026 — the world in one day, 40 stories.
+Builds entry.png (deterministic) from the fresh drawing code in build_image.py.
+Run:  python3 main.py
 """
-import os
-import shutil
-
-
-def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    out = os.path.join(out_dir, "entry.png")
-    os.makedirs(out_dir, exist_ok=True)
-    shutil.copyfile(src, out)
-
+import build_image
 
 if __name__ == "__main__":
-    main()
+    build_image.build()
