@@ -8,7 +8,8 @@ import os
 from PIL import Image, ImageDraw, ImageFont
 
 DATE_STR = "FRIDAY 27 NOVEMBER 2026"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
+OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(OUT_DIR, "entry.png")
 
 W, H = 2480, 4220
 M = 70                      # side margin
@@ -35,7 +36,26 @@ SANS_B = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
 
 
 def font(path, size):
-    return ImageFont.truetype(path, size)
+    try:
+        return ImageFont.truetype(path, size)
+    except OSError:
+        pass
+    serif = "Serif" in path
+    bold = "Bold" in path
+    italic = "Italic" in path
+    name = "DejaVuSerif" if serif else "DejaVuSans"
+    if bold:
+        name += "-Bold"
+    elif italic:
+        name += "-Italic" if serif else "-Oblique"
+    try:
+        return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/%s.ttf" % name, size)
+    except OSError:
+        pass
+    try:
+        return ImageFont.load_default(size)
+    except TypeError:
+        return ImageFont.load_default()
 
 
 def wrap(d, text, fnt, max_w):
